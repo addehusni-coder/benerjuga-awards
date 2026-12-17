@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Benerjuga Awards 2026 — Vote</title>
+<meta name="description" content="Vote jagoan lo di 10 kategori Benerjuga Awards 2026.">
+<meta property="og:title" content="Benerjuga Awards 2026">
+<meta property="og:description" content="deadline, nangis, ketawa, gajian. Vote jagoan lo sekarang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#3DBB6E;--dgreen:#23914F;--ink:#000;--body:#222;--muted:#555;--tile:#F1F1F1}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#111;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--dgreen);outline-offset:3px}
+.logo{font-family:"Alfa Slab One",serif;font-style:italic;letter-spacing:.01em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* bingkai story: penuh di HP, 9:16 di tengah layar di desktop */
+.story{position:fixed;inset:0;margin:auto;width:100%;height:100%;max-width:calc(100dvh * 9 / 16);background:#fff;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+@media(min-width:700px){.story{height:min(100dvh - 32px,900px);max-width:calc(min(100dvh - 32px,900px) * 9 / 16);border-radius:18px}}
+.bars[hidden]{display:none}
+.bars{display:flex;gap:4px;padding:10px 12px 0}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(0,0,0,.14);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+.bars i.on b{width:100%}
+.story.green .bars i{background:rgba(255,255,255,.35)}
+.story.green .bars i b{background:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 0}
+.top .logo{color:var(--green);font-size:17px}
+.top .num{font-size:13px;font-weight:700;color:var(--dgreen)}
+.story.green .top .logo,.story.green .top .num{color:#fff}
+.body{flex:1;display:flex;flex-direction:column;padding:14px 18px 0;overflow:hidden}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px 16px}
+.ghost{min-height:44px;padding:0 6px;border:0;background:none;font-weight:700;color:var(--muted)}
+.ghost:disabled{visibility:hidden}
+.pill{min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--green);color:#fff;font-weight:800;font-size:17px}
+.pill.inv{background:#fff;color:var(--dgreen)}
+.pill:disabled{background:#cfcfcf}
+.slide{animation:in .28s ease-out}
+.slide.back{animation:inb .28s ease-out}
+@keyframes in{from{opacity:0;transform:translateX(24px)}}
+@keyframes inb{from{opacity:0;transform:translateX(-24px)}}
+</style>
+
+<style>
+/* layar kategori */
+.q h1{font-size:clamp(24px,7.2vw,34px);line-height:1.05;letter-spacing:-.03em;font-weight:500;margin:0 0 6px}
+.q .hint{font-size:13px;color:var(--muted);margin:0 0 14px}
+.grid{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:10px 8px}
+.nom{position:relative;display:flex;flex-direction:column;gap:5px;padding:0;border:0;background:none;text-align:left}
+.ph{display:grid;place-items:center;background:var(--tile) no-repeat;border:3px solid transparent;font-weight:800;font-size:22px;color:#bdbdbd;transition:border-color .15s,transform .15s,opacity .15s}
+.nom:active .ph{transform:scale(.96)}
+.nom .nm{font-size:13px;line-height:1.2;color:var(--body);font-weight:500}
+.nom[aria-pressed=true] .ph{border-color:var(--green)}
+.nom[aria-pressed=true] .nm{color:var(--ink);font-weight:800}
+.tick{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:none;place-items:center;font-size:15px;font-weight:800}
+.nom[aria-pressed=true] .tick{display:grid;animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.3)}}
+.grid.g5{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:min(100%,46dvh)}
+.grid.g5 .nm{font-size:15px}
+.grid.picked .nom[aria-pressed=false] .ph{opacity:.5}
+</style>
+
+<style>
+/* cover, review, done */
+.story.green{background:var(--green);color:#fff}
+.cover{justify-content:flex-end;padding-bottom:12px}
+.cover h1{font-size:clamp(44px,13vw,64px);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:0}
+.cover h1 span{display:block;color:#0b3d20}
+.cover p{font-size:17px;margin:18px 0 0;max-width:22em}
+.cover small{display:block;font-size:13px;opacity:.85;margin-top:10px}
+.rev h1{font-size:clamp(30px,9vw,42px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0 0 4px}
+.rev .hint{font-size:14px;color:var(--muted);margin:0 0 12px}
+.rev ul{list-style:none;margin:0;padding:0;overflow:auto;flex:1}
+.rev li button{width:100%;display:flex;justify-content:space-between;gap:14px;padding:11px 0;border:0;border-bottom:1px solid #e6e6e6;background:none;text-align:left;font-size:15px}
+.rev li span{color:var(--muted)}
+.rev li b{text-align:right}
+.rev li b.no{color:#aaa;font-weight:500}
+.rev .err{color:#c0392b;font-size:14px;margin:10px 0 0}
+.done h1{font-size:clamp(44px,13vw,64px);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:0}
+.done p{font-size:17px;margin:18px 0 0;max-width:22em}
+</style>
+
+<div class="story" id="story" aria-live="polite">
+  <div class="bars" id="bars"></div>
+  <div class="top"><span class="logo">BENERJUGA</span><span class="num" id="num"></span></div>
+  <div class="body" id="body"></div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script type="module">
+import { CATEGORIES } from "/data.js";
+import { tileGeom, availableSlides, esc, initials } from "/common.js";
+{
+  const K_VOTER = "bja26-voter", K_PICKS = "bja26-picks", K_DONE = "bja26-done";
+  const N = CATEGORIES.length;
+  const ls = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  };
+  let voter = ls.get(K_VOTER);
+  if (!voter) {
+    voter = crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+    ls.set(K_VOTER, voter);
+  }
+  let picks = {};
+  try { picks = JSON.parse(ls.get(K_PICKS) || "{}") || {}; } catch { picks = {}; }
+
+  // langkah: 0 = cover, 1..N = kategori, N+1 = review, N+2 = selesai
+  let step = 0, slides = new Set(), sending = false, err = "", advanceT = null;
+  const $story = document.getElementById("story"), $bars = document.getElementById("bars");
+  const $num = document.getElementById("num"), $body = document.getElementById("body"), $foot = document.getElementById("foot");
+  $bars.innerHTML = CATEGORIES.map(() => "<i><b></b></i>").join("") + "<i><b></b></i>";
+
+  function photo(c, i) {
+    const g = tileGeom(c, i);
+    const st = slides.has(c.id)
+      ? `aspect-ratio:${g.ratio};background-image:url('/slides/${esc(c.slide)}');background-size:${g.size};background-position:${g.pos}`
+      : `aspect-ratio:${g.ratio}`;
+    return `<span class="ph" style="${st}">${slides.has(c.id) ? "" : esc(initials(c.nominees[i]))}</span>`;
+  }
+
+  function go(next, dir = 1) {
+    clearTimeout(advanceT);
+    step = Math.max(0, Math.min(N + 2, next));
+    err = "";
+    render(dir);
+  }
+
+  function render(dir = 1) {
+    [...$bars.children].forEach((el, i) => el.classList.toggle("on", step >= N + 2 || i < step));
+    const green = step === 0 || step === N + 2;
+    $story.classList.toggle("green", green);
+    $bars.hidden = step === 0 || step === N + 2;
+    const anim = dir === 0 ? "" : `slide${dir < 0 ? " back" : ""}`;
+
+    if (step === 0) {
+      $num.textContent = "awards 2026";
+      $body.className = `body cover ${anim}`;
+      $body.innerHTML = `<h1>deadline, nangis, ketawa, gajian.<span>benerjuga awards</span></h1>
+        <p>10 kategori, tinggal tap jagoan lo. Nggak relate? Skip aja.</p>
+        <small>1 perangkat = 1 kali vote.</small>`;
+      $foot.innerHTML = `<span></span><button class="pill inv" data-act="start">mulai vote</button>`;
+      return;
+    }
+
+    if (step <= N) {
+      const ci = step - 1, c = CATEGORIES[ci], p = picks[c.id];
+      $num.textContent = `nominasi ${String(ci + 1).padStart(2, "0")}/${N}`;
+      $body.className = `body q ${anim}`;
+      $body.innerHTML = `<h1>${esc(c.title)}</h1><p class="hint">Tap satu.</p>
+        <div class="grid g${c.grid}${p !== undefined ? " picked" : ""}">
+        ${c.nominees.map((name, i) => `<button class="nom" data-i="${i}" aria-pressed="${p === i}">
+          ${photo(c, i)}<span class="tick" aria-hidden="true">✓</span><span class="nm">${esc(name)}</span></button>`).join("")}
+        </div>`;
+      $foot.innerHTML = `<button class="ghost" data-act="prev">← balik</button>
+        <button class="ghost" data-act="next">${p !== undefined ? "lanjut →" : "skip →"}</button>`;
+      return;
+    }
+
+    if (step === N + 1) {
+      const n = Object.keys(picks).length;
+      $num.textContent = "cek dulu";
+      $body.className = `body rev ${anim}`;
+      $body.innerHTML = `<h1>pilihan lo</h1><p class="hint">Tap kategori buat ganti pilihan.</p>
+        <ul>${CATEGORIES.map((c, ci) => `<li><button data-goto="${ci + 1}"><span>${esc(c.label)}</span>${
+          picks[c.id] !== undefined ? `<b>${esc(c.nominees[picks[c.id]])}</b>` : `<b class="no">di-skip</b>`}</button></li>`).join("")}</ul>
+        ${err ? `<p class="err">${esc(err)}</p>` : ""}`;
+      $foot.innerHTML = `<button class="ghost" data-act="prev">← balik</button>
+        <button class="pill" data-act="send" ${n && !sending ? "" : "disabled"}>${sending ? "mengirim…" : `kirim vote (${n})`}</button>`;
+      return;
+    }
+
+    $num.textContent = "";
+    $body.className = `body cover ${anim}`;
+    $body.innerHTML = `<h1>vote lo udah masuk!</h1>
+      <p>Makasih udah ikutan. Pemenangnya diumumin di feed Benerjuga, pantengin terus ya.</p>`;
+    $foot.innerHTML = "";
+  }
+
+  const ERR = {
+    closed: "Voting udah ditutup. Makasih ya!",
+    too_many: "Terlalu banyak vote dari jaringan ini. Coba lagi nanti.",
+  };
+
+  async function send() {
+    if (sending || !Object.keys(picks).length) return;
+    sending = true; err = ""; render(0);
+    try {
+      const r = await fetch("/api/vote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ voterId: voter, votes: picks }),
+      });
+      const j = await r.json().catch(() => ({}));
+      sending = false;
+      if (r.ok || j.error === "already_voted") { ls.set(K_DONE, "1"); return go(N + 2); }
+      err = ERR[j.error] || "Gagal ngirim. Cek koneksi terus coba lagi.";
+    } catch {
+      sending = false;
+      err = "Gagal ngirim. Cek koneksi terus coba lagi.";
+    }
+    render(0);
+  }
+
+  $story.addEventListener("click", (e) => {
+    const nom = e.target.closest(".nom");
+    if (nom && step >= 1 && step <= N) {
+      const c = CATEGORIES[step - 1], i = Number(nom.dataset.i);
+      const grid = nom.parentElement;
+      if (picks[c.id] === i) delete picks[c.id]; else picks[c.id] = i;
+      ls.set(K_PICKS, JSON.stringify(picks));
+      for (const b of grid.children) b.setAttribute("aria-pressed", String(picks[c.id] === Number(b.dataset.i)));
+      grid.classList.toggle("picked", picks[c.id] !== undefined);
+      const nx = $foot.querySelector('[data-act="next"]');
+      if (nx) nx.textContent = picks[c.id] !== undefined ? "lanjut →" : "skip →";
+      clearTimeout(advanceT);
+      if (picks[c.id] !== undefined) { const s = step; advanceT = setTimeout(() => { if (step === s) go(step + 1); }, 550); }
+      return;
+    }
+    const gt = e.target.closest("[data-goto]");
+    if (gt) return go(Number(gt.dataset.goto), -1);
+    const act = e.target.closest("[data-act]")?.dataset.act;
+    if (act === "start") go(1);
+    else if (act === "next") go(step + 1);
+    else if (act === "prev") go(step - 1, -1);
+    else if (act === "send") send();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (step === 0 || step === N + 2) return;
+    if (e.key === "ArrowRight" && step <= N) go(step + 1);
+    if (e.key === "ArrowLeft") go(step - 1, -1);
+  });
+
+  // geser kiri/kanan seperti Story
+  let sx = null, sy = null;
+  $story.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  $story.addEventListener("touchend", (e) => {
+    if (sx === null || step === 0 || step === N + 2) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    sx = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0 && step <= N) go(step + 1); else if (dx > 0) go(step - 1, -1);
+  }, { passive: true });
+
+  if (ls.get(K_DONE) === "1") step = N + 2;
+  render();
+  availableSlides(CATEGORIES).then((s) => { slides = s; if (s.size && step >= 1 && step <= N) render(0); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Benerjuga Awards 2026 — Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#3DBB6E;--dgreen:#23914F;--ink:#000;--body:#222;--muted:#555;--tile:#F1F1F1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.logo{font-family:"Alfa Slab One",serif;font-style:italic;color:var(--green)}
+button,input{font:inherit}
+button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;font-weight:700}
+button.pri{background:var(--green);border-color:var(--green);color:#fff}
+:focus-visible{outline:3px solid var(--dgreen);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:20px 0;border-bottom:1px solid #e6e6e6}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header .logo{font-size:20px}
+header .act{display:flex;gap:8px;flex-wrap:wrap}
+.login{padding:64px 0}
+.login h1{font-size:40px;letter-spacing:-.03em;line-height:1.05;margin:0 0 20px}
+.login form{display:flex;gap:10px;flex-wrap:wrap;max-width:480px}
+.login input{flex:1;min-height:48px;padding:0 16px;border:1.5px solid #ccc;border-radius:12px;font-size:16px}
+.login .err{color:#c0392b;font-size:14px;margin-top:10px}
+</style>
+<header><div class="wrap">
+  <span class="logo">BENERJUGA <span style="color:var(--ink);font-family:Inter;font-style:normal;font-size:14px;font-weight:700">report awards 2026</span></span>
+  <div class="act" id="act" hidden>
+    <button id="refresh">refresh</button>
+    <button id="csv">download CSV</button>
+    <button id="logout">keluar</button>
+  </div>
+</div></header>
+
+<section class="login wrap" id="login">
+  <h1>masuk ke report</h1>
+  <form id="f"><input id="key" type="password" placeholder="admin key" autocomplete="current-password" required><button class="pri">lihat hasil</button></form>
+  <div class="err" id="err" hidden></div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:32px 0 8px}
+.stat{background:var(--tile);padding:18px 20px}
+.stat b{display:block;font-size:40px;letter-spacing:-.03em;line-height:1.1}
+.stat span{font-size:14px;color:var(--muted)}
+h2.sec{font-size:28px;letter-spacing:-.03em;margin:40px 0 16px}
+.win{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.win .card{display:flex;flex-direction:column;gap:6px}
+.win .ph{aspect-ratio:1;background:var(--tile) no-repeat;display:grid;place-items:center;font-weight:800;font-size:30px;color:#bdbdbd}
+.win .lab{font-size:13px;color:var(--dgreen);font-weight:700}
+.win .nm{font-weight:800;line-height:1.2}
+.win .pc{font-size:14px;color:var(--muted)}
+</style>
+<main class="wrap" id="report" hidden>
+  <div class="stats" id="stats"></div>
+  <h2 class="sec">pemenang sementara</h2>
+  <div class="win" id="win"></div>
+  <h2 class="sec">detail per kategori</h2>
+  <div id="detail"></div>
+  <p style="color:var(--muted);font-size:13px;margin:40px 0 60px" id="foot"></p>
+</main>
+
+<style>
+.cat{padding:22px 0;border-top:1px solid #e6e6e6}
+.cat h3{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:2px 0 14px;line-height:1.2}
+.cat .num{font-size:13px;color:var(--dgreen);font-weight:700}
+.cat .sub{font-weight:500;color:var(--muted);font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 7.5em;gap:12px;align-items:center;padding:5px 0;font-size:15px}
+.row .tr{height:22px;background:var(--tile)}
+.row .fl{height:100%;background:#bdbdbd}
+.row.top .fl{background:var(--green)}
+.row.top .n{font-weight:800}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--body)}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) 6.5em}.row .tr{grid-column:1/-1;grid-row:2}}
+</style>
+
+<script type="module">
+import { CATEGORIES } from "/data.js";
+import { tileGeom, availableSlides, esc, initials } from "/common.js";
+{
+  const K = "bja26-admin";
+  const ss = { get: () => { try { return sessionStorage.getItem(K); } catch { return null; } }, set: (v) => { try { v ? sessionStorage.setItem(K, v) : sessionStorage.removeItem(K); } catch {} } };
+  const $ = (id) => document.getElementById(id);
+  let key = ss.get(), data = null, slides = new Set(), timer = null;
+
+  availableSlides(CATEGORIES).then((s) => { slides = s; if (data) draw(); });
+
+  async function load() {
+    try {
+      const r = await fetch("/api/results", { headers: { "x-admin-key": key }, cache: "no-store" });
+      if (r.status === 401) { logout("Key salah."); return; }
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || r.status);
+      data = j;
+      $("login").hidden = true; $("report").hidden = false; $("act").hidden = false;
+      draw();
+    } catch (e) {
+      $("foot").textContent = "Gagal ambil data (" + e.message + "). Coba refresh.";
+    }
+  }
+
+  function pct(n, t) { return t ? Math.round((n / t) * 1000) / 10 : 0; }
+
+  function draw() {
+    const byId = Object.fromEntries(data.categories.map((c) => [c.id, c.counts]));
+    const sumAll = data.categories.reduce((a, c) => a + c.counts.reduce((x, y) => x + y, 0), 0);
+    const filled = data.totalVoters ? (sumAll / data.totalVoters).toFixed(1) : "0";
+    $("stats").innerHTML = [
+      [data.totalVoters.toLocaleString("id-ID"), "orang udah vote"],
+      [sumAll.toLocaleString("id-ID"), "total pilihan masuk"],
+      [filled, "rata-rata kategori diisi per orang"],
+      [data.closed ? "ditutup" : "dibuka", "status voting"],
+    ].map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+
+    $("win").innerHTML = CATEGORIES.map((c) => {
+      const counts = byId[c.id] || [];
+      const tot = counts.reduce((a, b) => a + b, 0);
+      const max = Math.max(0, ...counts);
+      const tops = counts.map((v, i) => [v, i]).filter(([v]) => v === max && v > 0).map(([, i]) => i);
+      const i = tops[0];
+      const g = i !== undefined ? tileGeom(c, i) : null;
+      const bg = g && slides.has(c.id)
+        ? `aspect-ratio:${g.ratio};background-image:url('/slides/${esc(c.slide)}');background-size:${g.size};background-position:${g.pos}` : "";
+      const name = i === undefined ? "belum ada vote" : tops.map((t) => c.nominees[t]).join(" & ");
+      return `<div class="card">
+        <div class="ph" style="${bg}">${bg || i === undefined ? "" : esc(initials(c.nominees[i]))}</div>
+        <span class="lab">${esc(c.label)}</span>
+        <span class="nm">${esc(name)}${tops.length > 1 ? " (seri)" : ""}</span>
+        <span class="pc">${i === undefined ? "" : `${pct(max, tot)}% · ${max.toLocaleString("id-ID")} vote`}</span>
+      </div>`;
+    }).join("");
+
+    $("detail").innerHTML = CATEGORIES.map((c, ci) => {
+      const counts = byId[c.id] || [];
+      const tot = counts.reduce((a, b) => a + b, 0);
+      const max = Math.max(1, ...counts);
+      const rows = c.nominees.map((n, i) => [n, counts[i] || 0]).sort((a, b) => b[1] - a[1]);
+      return `<section class="cat">
+        <div class="num">nominasi ${String(ci + 1).padStart(2, "0")}/10</div>
+        <h3>${esc(c.title)} <span class="sub">· ${tot.toLocaleString("id-ID")} vote</span></h3>
+        ${rows.map(([n, v]) => `<div class="row${v && v === rows[0][1] ? " top" : ""}">
+          <span class="n">${esc(n)}</span>
+          <span class="tr"><span class="fl" style="display:block;width:${(v / max) * 100}%"></span></span>
+          <span class="v">${v.toLocaleString("id-ID")} · ${pct(v, tot)}%</span>
+        </div>`).join("")}
+      </section>`;
+    }).join("");
+
+    $("foot").textContent = "Update terakhir " + new Date(data.at).toLocaleString("id-ID") + ". Otomatis refresh tiap 30 detik.";
+  }
+
+  function csv() {
+    if (!data) return;
+    const byId = Object.fromEntries(data.categories.map((c) => [c.id, c.counts]));
+    const q = (s) => `"${String(s).replace(/"/g, '""')}"`;
+    const lines = [["kategori", "nominasi", "vote", "persen"].join(",")];
+    for (const c of CATEGORIES) {
+      const counts = byId[c.id] || [];
+      const tot = counts.reduce((a, b) => a + b, 0);
+      c.nominees.forEach((n, i) => lines.push([q(c.title), q(n), counts[i] || 0, pct(counts[i] || 0, tot)].join(",")));
+    }
+    const url = URL.createObjectURL(new Blob(["﻿" + lines.join("\n")], { type: "text/csv" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: "benerjuga-awards-2026.csv" });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function logout(msg) {
+    key = null; ss.set(null); data = null; clearInterval(timer);
+    $("login").hidden = false; $("report").hidden = true; $("act").hidden = true;
+    $("err").textContent = msg || ""; $("err").hidden = !msg;
+  }
+
+  function start() { load(); clearInterval(timer); timer = setInterval(load, 30000); }
+
+  $("f").addEventListener("submit", (e) => { e.preventDefault(); key = $("key").value.trim(); ss.set(key); start(); });
+  $("refresh").addEventListener("click", load);
+  $("csv").addEventListener("click", csv);
+  $("logout").addEventListener("click", () => logout());
+  if (key) start();
+}
+</script>
+</body>
+</html>
